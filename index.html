@@ -104,6 +104,78 @@
       }
     }
 
+    .smoke {
+      position: fixed;
+      z-index: 2;
+      pointer-events: none;
+      border-radius: 50%;
+      filter: blur(48px);
+      mix-blend-mode: screen;
+      opacity: .35;
+      animation: smoke-float 18s ease-in-out infinite alternate;
+    }
+
+    .smoke.s1 {
+      top: 20%;
+      left: -12%;
+      width: 70vw;
+      height: 55vh;
+      background: radial-gradient(circle, rgba(255, 111, 174, .8), rgba(255, 111, 174, 0) 70%);
+      animation-duration: 22s;
+    }
+
+    .smoke.s2 {
+      top: 45%;
+      right: -18%;
+      width: 80vw;
+      height: 60vh;
+      background: radial-gradient(circle, rgba(255, 179, 138, .55), rgba(255, 179, 138, 0) 70%);
+      animation-duration: 26s;
+      animation-delay: -6s;
+    }
+
+    .smoke.s3 {
+      bottom: -10%;
+      left: 10%;
+      width: 90vw;
+      height: 60vh;
+      background: radial-gradient(circle, rgba(183, 156, 255, .6), rgba(183, 156, 255, 0) 70%);
+      animation-duration: 24s;
+      animation-delay: -12s;
+    }
+
+    .smoke.s4 {
+      top: 8%;
+      right: 5%;
+      width: 55vw;
+      height: 45vh;
+      background: radial-gradient(circle, rgba(255, 154, 213, .65), rgba(255, 154, 213, 0) 70%);
+      animation-duration: 20s;
+      animation-delay: -3s;
+    }
+
+    @keyframes smoke-float {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+        opacity: .22;
+      }
+
+      35% {
+        transform: translate3d(6%, -4%, 0) scale(1.12);
+        opacity: .42;
+      }
+
+      70% {
+        transform: translate3d(-5%, 3%, 0) scale(1.05);
+        opacity: .3;
+      }
+
+      100% {
+        transform: translate3d(4%, -2%, 0) scale(1.15);
+        opacity: .38;
+      }
+    }
+
     .strobe {
       position: fixed;
       inset: 0;
@@ -139,39 +211,33 @@
     .fx-piece {
       position: absolute;
       top: 0;
+      width: 7px;
+      height: 12px;
+      border-radius: 2px;
+      opacity: .95;
       animation: fx-fall var(--d) linear var(--delay) infinite;
       will-change: transform;
     }
 
-    .fx-piece.streamer {
-      border-radius: 4px;
-      opacity: .9;
-    }
-
-    .fx-piece.confetti {
-      border-radius: 2px;
-      opacity: .95;
-    }
-
     @keyframes fx-fall {
       0% {
-        transform: translate3d(0, -200px, 0) rotate(var(--r0)) scaleX(1);
+        transform: translate3d(0, -30px, 0) rotate(var(--r0));
       }
 
       25% {
-        transform: translate3d(var(--s), 28vh, 0) rotate(calc(var(--r0) + 50deg)) scaleX(.5);
+        transform: translate3d(var(--s), 28vh, 0) rotate(calc(var(--r0) + 70deg));
       }
 
       50% {
-        transform: translate3d(calc(var(--s) * -1), 58vh, 0) rotate(calc(var(--r0) - 40deg)) scaleX(1);
+        transform: translate3d(calc(var(--s) * -1), 58vh, 0) rotate(calc(var(--r0) - 50deg));
       }
 
       75% {
-        transform: translate3d(var(--s), 88vh, 0) rotate(calc(var(--r0) + 35deg)) scaleX(.5);
+        transform: translate3d(var(--s), 88vh, 0) rotate(calc(var(--r0) + 40deg));
       }
 
       100% {
-        transform: translate3d(0, 118vh, 0) rotate(var(--r0)) scaleX(1);
+        transform: translate3d(0, 118vh, 0) rotate(var(--r0));
       }
     }
 
@@ -1049,6 +1115,7 @@
       .beam,
       .strobe,
       .fx,
+      .smoke,
       .spark,
       .disco,
       .radio-screen,
@@ -1068,6 +1135,11 @@
   <div class="beam b2"></div>
   <div class="beam b3"></div>
   <div class="beam b4"></div>
+
+  <div class="smoke s1"></div>
+  <div class="smoke s2"></div>
+  <div class="smoke s3"></div>
+  <div class="smoke s4"></div>
 
   <div class="strobe"></div>
   <div class="fx" id="fxLayer"></div>
@@ -1347,7 +1419,7 @@
     document.addEventListener("DOMContentLoaded", function () {
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      function spawnFx(count, burst) {
+      function spawnConfetti(count, burst) {
         try {
           if (reduceMotion) return;
 
@@ -1356,26 +1428,15 @@
 
           for (let i = 0; i < count; i++) {
             const el = document.createElement("div");
-            const isStreamer = Math.random() < 0.45;
             const color = colors[Math.floor(Math.random() * colors.length)];
 
-            el.className = "fx-piece " + (isStreamer ? "streamer" : "confetti");
+            el.className = "fx-piece";
             el.style.left = (Math.random() * 100) + "vw";
+            el.style.width = (6 + Math.random() * 3) + "px";
+            el.style.height = (10 + Math.random() * 4) + "px";
+            el.style.background = color;
 
-            if (isStreamer) {
-              const w = 5 + Math.random() * 3;
-              const h = 90 + Math.random() * 90;
-              el.style.width = w + "px";
-              el.style.height = h + "px";
-              el.style.background =
-                "repeating-linear-gradient(180deg, " + color + " 0 14px, rgba(255,245,234,.75) 14px 19px)";
-            } else {
-              el.style.width = (7 + Math.random() * 3) + "px";
-              el.style.height = (12 + Math.random() * 4) + "px";
-              el.style.background = color;
-            }
-
-            el.style.setProperty("--d", ((isStreamer ? 9 : 6) + Math.random() * 6) + "s");
+            el.style.setProperty("--d", (6 + Math.random() * 6) + "s");
             el.style.setProperty("--s", (30 + Math.random() * 60) + "px");
             el.style.setProperty("--r0", (Math.random() * 360) + "deg");
 
@@ -1396,7 +1457,7 @@
         }
       }
 
-      spawnFx(26, false);
+      spawnConfetti(24, false);
 
       function openPhotos() {
         showSection("photos", initAllScratch);
@@ -1421,7 +1482,7 @@
       function openFinal() {
         document.getElementById("btnFinal").classList.add("hidden");
         showSection("final");
-        spawnFx(46, true);
+        spawnConfetti(40, true);
       }
 
       function showSection(id, after) {
