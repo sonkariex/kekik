@@ -37,7 +37,6 @@
       background:
         radial-gradient(circle at 50% 108%, rgba(255, 111, 174, .55), transparent 55%),
         linear-gradient(180deg, #0e0724 0%, #2b1260 50%, #5a1f6e 82%, #a2386d 100%);
-      background-attachment: scroll;
       position: relative;
     }
 
@@ -1101,7 +1100,7 @@
         а потому, что с ней связаны моменты, которые невозможно повторить.
       </p>
 
-      <button class="next-button" onclick="openPhotos()">
+      <button class="next-button" id="btnPhotos">
         включить свет
       </button>
     </section>
@@ -1132,7 +1131,7 @@
         </div>
       </div>
 
-      <button class="next-button cool" onclick="openCards()">
+      <button class="next-button cool" id="btnCards">
         дальше
       </button>
     </section>
@@ -1173,7 +1172,7 @@
         </div>
       </div>
 
-      <button class="next-button" onclick="openRadio()">
+      <button class="next-button" id="btnRadio">
         дальше
       </button>
     </section>
@@ -1217,7 +1216,7 @@
         </div>
       </div>
 
-      <button class="next-button cool hidden" id="radioNextButton" onclick="openGame()">
+      <button class="next-button cool hidden" id="btnGame">
         дальше
       </button>
     </section>
@@ -1288,7 +1287,7 @@
         </div>
       </div>
 
-      <button class="next-button hidden" id="vinylButton" onclick="openVinyl()">
+      <button class="next-button hidden" id="btnVinyl">
         дальше
       </button>
     </section>
@@ -1319,7 +1318,7 @@
         <div class="vinyl-text" id="vinylText"></div>
       </div>
 
-      <button class="next-button cool hidden" id="vinylNextButton" onclick="openFinal()">
+      <button class="next-button cool hidden" id="btnFinal">
         открыть подарок
       </button>
     </section>
@@ -1345,302 +1344,423 @@
   </div>
 
   <script>
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.addEventListener("DOMContentLoaded", function () {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    function spawnFx(count, burst) {
-      if (reduceMotion) return;
+      function spawnFx(count, burst) {
+        try {
+          if (reduceMotion) return;
 
-      const layer = document.getElementById("fxLayer");
-      const colors = ["#ff6fae", "#ffb38a", "#b79cff", "#ffd98a", "#8fe3ff", "#ff9ad5"];
+          const layer = document.getElementById("fxLayer");
+          const colors = ["#ff6fae", "#ffb38a", "#b79cff", "#ffd98a", "#8fe3ff", "#ff9ad5"];
 
-      for (let i = 0; i < count; i++) {
-        const el = document.createElement("div");
-        const isStreamer = Math.random() < 0.45;
-        const color = colors[Math.floor(Math.random() * colors.length)];
+          for (let i = 0; i < count; i++) {
+            const el = document.createElement("div");
+            const isStreamer = Math.random() < 0.45;
+            const color = colors[Math.floor(Math.random() * colors.length)];
 
-        el.className = "fx-piece " + (isStreamer ? "streamer" : "confetti");
-        el.style.left = (Math.random() * 100) + "vw";
+            el.className = "fx-piece " + (isStreamer ? "streamer" : "confetti");
+            el.style.left = (Math.random() * 100) + "vw";
 
-        if (isStreamer) {
-          const w = 5 + Math.random() * 3;
-          const h = 90 + Math.random() * 90;
-          el.style.width = w + "px";
-          el.style.height = h + "px";
-          el.style.background =
-            "repeating-linear-gradient(180deg, " + color + " 0 14px, rgba(255,245,234,.75) 14px 19px)";
-        } else {
-          el.style.width = (7 + Math.random() * 3) + "px";
-          el.style.height = (12 + Math.random() * 4) + "px";
-          el.style.background = color;
-        }
+            if (isStreamer) {
+              const w = 5 + Math.random() * 3;
+              const h = 90 + Math.random() * 90;
+              el.style.width = w + "px";
+              el.style.height = h + "px";
+              el.style.background =
+                "repeating-linear-gradient(180deg, " + color + " 0 14px, rgba(255,245,234,.75) 14px 19px)";
+            } else {
+              el.style.width = (7 + Math.random() * 3) + "px";
+              el.style.height = (12 + Math.random() * 4) + "px";
+              el.style.background = color;
+            }
 
-        el.style.setProperty("--d", ((isStreamer ? 9 : 6) + Math.random() * 6) + "s");
-        el.style.setProperty("--s", (30 + Math.random() * 60) + "px");
-        el.style.setProperty("--r0", (Math.random() * 360) + "deg");
+            el.style.setProperty("--d", ((isStreamer ? 9 : 6) + Math.random() * 6) + "s");
+            el.style.setProperty("--s", (30 + Math.random() * 60) + "px");
+            el.style.setProperty("--r0", (Math.random() * 360) + "deg");
 
-        if (burst) {
-          el.style.setProperty("--delay", (Math.random() * 1.4) + "s");
-          el.style.animationIterationCount = "1";
-          setTimeout(function () {
-            el.remove();
-          }, 14000);
-        } else {
-          el.style.setProperty("--delay", (-Math.random() * 12) + "s");
-        }
+            if (burst) {
+              el.style.setProperty("--delay", (Math.random() * 1.4) + "s");
+              el.style.animationIterationCount = "1";
+              setTimeout(function () {
+                el.remove();
+              }, 14000);
+            } else {
+              el.style.setProperty("--delay", (-Math.random() * 12) + "s");
+            }
 
-        layer.appendChild(el);
-      }
-    }
-
-    spawnFx(26, false);
-
-    function openPhotos() {
-      showSection("photos", initAllScratch);
-    }
-
-    function openCards() {
-      showSection("cards");
-    }
-
-    function openRadio() {
-      showSection("radio");
-    }
-
-    function openGame() {
-      showSection("game");
-    }
-
-    function openVinyl() {
-      showSection("vinyl");
-    }
-
-    function openFinal() {
-      document.getElementById("vinylNextButton").classList.add("hidden");
-      showSection("final");
-      spawnFx(46, true);
-    }
-
-    function showSection(id, after) {
-      const section = document.getElementById(id);
-      section.classList.remove("hidden");
-
-      setTimeout(function () {
-        if (after) after();
-        section.classList.add("visible");
-        section.scrollIntoView({ behavior: "smooth", block: "start" });
-      }, 50);
-    }
-
-    const radioFrequencies = [92.4, 97.8, 103.6];
-    const radioFound = [false, false, false];
-    let radioValue = 88;
-
-    function updateRadio() {
-      document.getElementById("radioFrequency").textContent =
-        radioValue.toFixed(1);
-
-      let foundIndex = -1;
-
-      radioFrequencies.forEach(function (frequency, index) {
-        if (!radioFound[index] && Math.abs(radioValue - frequency) < 0.3) {
-          foundIndex = index;
-        }
-      });
-
-      if (foundIndex !== -1) {
-        radioFound[foundIndex] = true;
-
-        const story = document.getElementById("story" + (foundIndex + 1));
-        story.classList.remove("hidden");
-
-        const foundCount = radioFound.filter(function (item) {
-          return item;
-        }).length;
-
-        if (foundCount === 3) {
-          document.getElementById("radioNextButton").classList.remove("hidden");
+            layer.appendChild(el);
+          }
+        } catch (error) {
+          return;
         }
       }
-    }
 
-    function initRadioKnob() {
-      const knob = document.getElementById("radioKnob");
-      const inner = document.getElementById("radioKnobInner");
+      spawnFx(26, false);
 
-      let active = false;
-      let lastAngle = 0;
-
-      function getAngle(event) {
-        const rect = knob.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-
-        return Math.atan2(
-          event.clientY - centerY,
-          event.clientX - centerX
-        ) * 180 / Math.PI;
+      function openPhotos() {
+        showSection("photos", initAllScratch);
       }
 
-      knob.addEventListener("pointerdown", function (event) {
-        active = true;
-        knob.setPointerCapture(event.pointerId);
-        lastAngle = getAngle(event);
-      });
-
-      knob.addEventListener("pointermove", function (event) {
-        if (!active) return;
-
-        const angle = getAngle(event);
-        let difference = angle - lastAngle;
-
-        if (difference > 180) difference -= 360;
-        if (difference < -180) difference += 360;
-
-        radioValue += difference * 0.028;
-
-        if (radioValue < 88) radioValue = 88;
-        if (radioValue > 108) radioValue = 108;
-
-        lastAngle = angle;
-
-        inner.style.transform = "rotate(" + ((radioValue - 88) * 18) + "deg)";
-        updateRadio();
-      });
-
-      function stop() {
-        active = false;
+      function openCards() {
+        showSection("cards");
       }
 
-      knob.addEventListener("pointerup", stop);
-      knob.addEventListener("pointercancel", stop);
-    }
+      function openRadio() {
+        showSection("radio");
+      }
 
-    const vinylPhrases = [
-      "сначала песня не зацепила.",
-      "потом она втянулась.",
-      "на концерте вы плакали вместе.",
-      "этот момент останется с тобой."
-    ];
+      function openGame() {
+        showSection("game");
+      }
 
-    let vinylStarted = false;
+      function openVinyl() {
+        showSection("vinyl");
+      }
 
-    function playVinyl() {
-      if (vinylStarted) return;
+      function openFinal() {
+        document.getElementById("btnFinal").classList.add("hidden");
+        showSection("final");
+        spawnFx(46, true);
+      }
 
-      vinylStarted = true;
+      function showSection(id, after) {
+        const section = document.getElementById(id);
+        section.classList.remove("hidden");
 
-      const record = document.getElementById("vinylRecord");
-      const needle = document.getElementById("vinylNeedle");
-      const stage = document.getElementById("vinylStage");
-      const text = document.getElementById("vinylText");
-
-      record.classList.add("playing");
-      needle.classList.add("playing");
-      stage.classList.add("playing");
-
-      vinylPhrases.forEach(function (phrase, index) {
         setTimeout(function () {
-          const line = document.createElement("div");
-          line.className = "vinyl-line";
-          line.textContent = phrase;
+          if (after) after();
+          section.classList.add("visible");
+          section.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 50);
+      }
 
-          text.appendChild(line);
+      const radioFrequencies = [92.4, 97.8, 103.6];
+      const radioFound = [false, false, false];
+      let radioValue = 88;
 
+      function updateRadio() {
+        document.getElementById("radioFrequency").textContent =
+          radioValue.toFixed(1);
+
+        let foundIndex = -1;
+
+        radioFrequencies.forEach(function (frequency, index) {
+          if (!radioFound[index] && Math.abs(radioValue - frequency) < 0.3) {
+            foundIndex = index;
+          }
+        });
+
+        if (foundIndex !== -1) {
+          radioFound[foundIndex] = true;
+
+          const story = document.getElementById("story" + (foundIndex + 1));
+          story.classList.remove("hidden");
+
+          const foundCount = radioFound.filter(function (item) {
+            return item;
+          }).length;
+
+          if (foundCount === 3) {
+            document.getElementById("btnGame").classList.remove("hidden");
+          }
+        }
+      }
+
+      function initRadioKnob() {
+        const knob = document.getElementById("radioKnob");
+        const inner = document.getElementById("radioKnobInner");
+
+        let active = false;
+        let lastAngle = 0;
+
+        function getAngle(event) {
+          const rect = knob.getBoundingClientRect();
+          const centerX = rect.left + rect.width / 2;
+          const centerY = rect.top + rect.height / 2;
+
+          return Math.atan2(
+            event.clientY - centerY,
+            event.clientX - centerX
+          ) * 180 / Math.PI;
+        }
+
+        knob.addEventListener("pointerdown", function (event) {
+          active = true;
+          knob.setPointerCapture(event.pointerId);
+          lastAngle = getAngle(event);
+        });
+
+        knob.addEventListener("pointermove", function (event) {
+          if (!active) return;
+
+          const angle = getAngle(event);
+          let difference = angle - lastAngle;
+
+          if (difference > 180) difference -= 360;
+          if (difference < -180) difference += 360;
+
+          radioValue += difference * 0.028;
+
+          if (radioValue < 88) radioValue = 88;
+          if (radioValue > 108) radioValue = 108;
+
+          lastAngle = angle;
+
+          inner.style.transform = "rotate(" + ((radioValue - 88) * 18) + "deg)";
+          updateRadio();
+        });
+
+        function stop() {
+          active = false;
+        }
+
+        knob.addEventListener("pointerup", stop);
+        knob.addEventListener("pointercancel", stop);
+      }
+
+      const vinylPhrases = [
+        "сначала песня не зацепила.",
+        "потом она втянулась.",
+        "на концерте вы плакали вместе.",
+        "этот момент останется с тобой."
+      ];
+
+      let vinylStarted = false;
+
+      function playVinyl() {
+        if (vinylStarted) return;
+
+        vinylStarted = true;
+
+        const record = document.getElementById("vinylRecord");
+        const needle = document.getElementById("vinylNeedle");
+        const stage = document.getElementById("vinylStage");
+        const text = document.getElementById("vinylText");
+
+        record.classList.add("playing");
+        needle.classList.add("playing");
+        stage.classList.add("playing");
+
+        vinylPhrases.forEach(function (phrase, index) {
           setTimeout(function () {
-            line.classList.add("visible");
-          }, 50);
-        }, index * 3200);
+            const line = document.createElement("div");
+            line.className = "vinyl-line";
+            line.textContent = phrase;
+
+            text.appendChild(line);
+
+            setTimeout(function () {
+              line.classList.add("visible");
+            }, 50);
+          }, index * 3200);
+        });
+
+        const finishTime = vinylPhrases.length * 3200 + 1200;
+
+        setTimeout(function () {
+          stage.classList.remove("playing");
+          document.getElementById("btnFinal").classList.remove("hidden");
+        }, finishTime);
+      }
+
+      function drawNoise(canvas) {
+        const ctx = canvas.getContext("2d");
+        const w = canvas.width;
+        const h = canvas.height;
+
+        ctx.globalCompositeOperation = "source-over";
+        ctx.fillStyle = "#2b1260";
+        ctx.fillRect(0, 0, w, h);
+
+        const colors = ["#ff6fae", "#ffb38a", "#b79cff", "#ffd98a", "#8fe3ff", "#fff5ea"];
+
+        for (let i = 0; i < (w * h) / 12; i++) {
+          ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+          ctx.globalAlpha = .35 + Math.random() * .6;
+          ctx.fillRect(Math.random() * w, Math.random() * h, 3, 3);
+        }
+
+        for (let i = 0; i < 20; i++) {
+          ctx.fillStyle = colors[Math.floor(Math.random() * 4)];
+          ctx.globalAlpha = .2 + Math.random() * .4;
+          ctx.fillRect(0, Math.random() * h, w, 2 + Math.random() * 9);
+        }
+
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = "rgba(14, 7, 36, .8)";
+        ctx.fillRect(w / 2 - 82, h / 2 - 20, 164, 40);
+        ctx.fillStyle = "#ffd98a";
+        ctx.font = "bold 17px Arial, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("сотри помехи", w / 2, h / 2 + 6);
+      }
+
+      function initScratch(canvas) {
+        if (canvas.dataset.ready === "1") return;
+
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width === 0) return;
+
+        canvas.width = Math.round(rect.width);
+        canvas.height = Math.round(rect.height);
+        canvas.dataset.ready = "1";
+
+        drawNoise(canvas);
+
+        const ctx = canvas.getContext("2d");
+        let drawing = false;
+        let lastX = 0;
+        let lastY = 0;
+        let moves = 0;
+
+        function pos(e) {
+          const r = canvas.getBoundingClientRect();
+          return {
+            x: (e.clientX - r.left) * (canvas.width / r.width),
+            y: (e.clientY - r.top) * (canvas.height / r.height)
+          };
+        }
+
+        function erase(x, y) {
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.lineWidth = 58;
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.beginPath();
+          ctx.moveTo(lastX, lastY);
+          ctx.lineTo(x, y);
+          ctx.stroke();
+          lastX = x;
+          lastY = y;
+        }
+
+        function checkProgress() {
+          const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+          let cleared = 0;
+          let total = 0;
+
+          for (let i = 3; i < data.length; i += 4 * 40) {
+            total++;
+            if (data[i] < 20) cleared++;
+          }
+
+          if (cleared / total > 0.55) {
+            canvas.classList.add("done");
+          }
+        }
+
+        canvas.addEventListener("pointerdown", function (e) {
+          drawing = true;
+          canvas.setPointerCapture(e.pointerId);
+          const p = pos(e);
+          lastX = p.x;
+          lastY = p.y;
+          erase(p.x, p.y);
+        });
+
+        canvas.addEventListener("pointermove", function (e) {
+          if (!drawing) return;
+          const p = pos(e);
+          erase(p.x, p.y);
+          moves++;
+          if (moves % 12 === 0) checkProgress();
+        });
+
+        function stop() {
+          drawing = false;
+          checkProgress();
+        }
+
+        canvas.addEventListener("pointerup", stop);
+        canvas.addEventListener("pointercancel", stop);
+      }
+
+      function initAllScratch() {
+        document.querySelectorAll(".scratch").forEach(initScratch);
+      }
+
+      let selectedLeft = null;
+      let matchedPairs = 0;
+
+      function flipCard(card) {
+        card.classList.toggle("flipped");
+      }
+
+      function chooseLeft(button) {
+        if (button.classList.contains("matched")) {
+          return;
+        }
+
+        document.querySelectorAll(".game-button.left").forEach(function (item) {
+          item.classList.remove("selected");
+        });
+
+        button.classList.add("selected");
+        selectedLeft = button;
+      }
+
+      function chooseRight(button) {
+        if (button.classList.contains("matched") || !selectedLeft) {
+          return;
+        }
+
+        const leftPair = selectedLeft.dataset.pair;
+        const rightPair = button.dataset.pair;
+
+        if (leftPair === rightPair) {
+          selectedLeft.classList.remove("selected");
+          selectedLeft.classList.add("matched");
+          button.classList.add("matched");
+
+          matchedPairs++;
+          document.getElementById("gameCounter").textContent =
+            "собрано " + matchedPairs + " из 6";
+
+          selectedLeft = null;
+
+          if (matchedPairs === 6) {
+            const vinylButton = document.getElementById("btnVinyl");
+            vinylButton.classList.remove("hidden");
+
+            setTimeout(function () {
+              vinylButton.scrollIntoView({ behavior: "smooth", block: "center" });
+            }, 300);
+          }
+        } else {
+          selectedLeft.classList.remove("selected");
+          selectedLeft = null;
+        }
+      }
+
+      document.getElementById("btnPhotos").addEventListener("click", openPhotos);
+      document.getElementById("btnCards").addEventListener("click", openCards);
+      document.getElementById("btnRadio").addEventListener("click", openRadio);
+      document.getElementById("btnGame").addEventListener("click", openGame);
+      document.getElementById("btnVinyl").addEventListener("click", openVinyl);
+      document.getElementById("btnFinal").addEventListener("click", openFinal);
+      document.getElementById("vinylNeedle").addEventListener("click", playVinyl);
+
+      document.querySelectorAll(".game-button.left").forEach(function (button) {
+        button.addEventListener("click", function () {
+          chooseLeft(button);
+        });
       });
 
-      const finishTime = vinylPhrases.length * 3200 + 1200;
+      document.querySelectorAll(".game-button.right").forEach(function (button) {
+        button.addEventListener("click", function () {
+          chooseRight(button);
+        });
+      });
 
-      setTimeout(function () {
-        stage.classList.remove("playing");
-        document.getElementById("vinylNextButton").classList.remove("hidden");
-      }, finishTime);
-    }
+      document.querySelectorAll(".card").forEach(function (card) {
+        card.addEventListener("click", function () {
+          flipCard(card);
+        });
+      });
 
-    function drawNoise(canvas) {
-      const ctx = canvas.getContext("2d");
-      const w = canvas.width;
-      const h = canvas.height;
-
-      ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = "#2b1260";
-      ctx.fillRect(0, 0, w, h);
-
-      const colors = ["#ff6fae", "#ffb38a", "#b79cff", "#ffd98a", "#8fe3ff", "#fff5ea"];
-
-      for (let i = 0; i < (w * h) / 12; i++) {
-        ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
-        ctx.globalAlpha = .35 + Math.random() * .6;
-        ctx.fillRect(Math.random() * w, Math.random() * h, 3, 3);
-      }
-
-      for (let i = 0; i < 20; i++) {
-        ctx.fillStyle = colors[Math.floor(Math.random() * 4)];
-        ctx.globalAlpha = .2 + Math.random() * .4;
-        ctx.fillRect(0, Math.random() * h, w, 2 + Math.random() * 9);
-      }
-
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = "rgba(14, 7, 36, .8)";
-      ctx.fillRect(w / 2 - 82, h / 2 - 20, 164, 40);
-      ctx.fillStyle = "#ffd98a";
-      ctx.font = "bold 17px Arial, sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("сотри помехи", w / 2, h / 2 + 6);
-    }
-
-    function initScratch(canvas) {
-      if (canvas.dataset.ready === "1") return;
-
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width === 0) return;
-
-      canvas.width = Math.round(rect.width);
-      canvas.height = Math.round(rect.height);
-      canvas.dataset.ready = "1";
-
-      drawNoise(canvas);
-
-      const ctx = canvas.getContext("2d");
-      let drawing = false;
-      let lastX = 0;
-      let lastY = 0;
-      let moves = 0;
-
-      function pos(e) {
-        const r = canvas.getBoundingClientRect();
-        return {
-          x: (e.clientX - r.left) * (canvas.width / r.width),
-          y: (e.clientY - r.top) * (canvas.height / r.height)
-        };
-      }
-
-      function erase(x, y) {
-        ctx.globalCompositeOperation = "destination-out";
-        ctx.lineWidth = 58;
-        ctx.lineCap = "round";
-        ctx.lineJoin = "round";
-        ctx.beginPath();
-        ctx.moveTo(lastX, lastY);
-        ctx.lineTo(x, y);
-        ctx.stroke();
-        lastX = x;
-        lastY = y;
-      }
-
-      function checkProgress() {
-        const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-        let cleared = 0;
-        let total = 0;
-
-        for (let i = 3; i < data.length; i += 4 * 40) {
-          total++;
-          if (data[i] < 20) cleared++;
-        }
-
-        if (cleared / total > 0.55) {
-          canvas.classList.add("done");
-        }
+      initRadioKnob();
+    });
+  </script>
+</body>
+</html>
