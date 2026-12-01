@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ALT ON TOUR</title>
+  <title>притяжение</title>
   <style>
     :root {
       --night: #0e0724;
@@ -409,14 +409,14 @@
       max-width: 400px;
       margin: 0 auto;
       font-size: 15px;
-      line-height: 1.3;
+      line-height: 1.55;
       color: var(--cream);
     }
 
     .italic {
       font-style: italic;
       font-size: 17px;
-      line-height: 1.3;
+      line-height: 1.55;
     }
 
     .track-tag {
@@ -864,6 +864,141 @@
       pointer-events: none;
     }
 
+    .story-section {
+      margin-top: 55px;
+    }
+
+    .story-page {
+      max-width: 390px;
+      margin: 26px auto 0;
+      padding: 28px 20px 34px;
+      color: var(--ink);
+      background: rgba(255, 245, 234, .92);
+      border: 2px solid rgba(255, 245, 234, .9);
+      border-radius: 30px;
+      box-shadow:
+        0 0 34px rgba(255, 111, 174, .45),
+        0 18px 40px rgba(0, 0, 0, .45);
+      text-align: left;
+      transition: filter .8s ease, box-shadow .8s ease;
+    }
+
+    .story-page.dark-1 {
+      filter: brightness(.88) saturate(.82);
+    }
+
+    .story-page.dark-2 {
+      filter: brightness(.74) saturate(.62);
+    }
+
+    .story-page.dark-3 {
+      filter: brightness(.58) saturate(.45);
+    }
+
+    .story-page.return-light {
+      filter: brightness(1) saturate(1);
+    }
+
+    .story-page.final-light {
+      filter: brightness(1.04) saturate(1.04);
+    }
+
+    .story-title {
+      margin: 0 0 18px;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-align: center;
+      color: var(--ink);
+    }
+
+    .story-block {
+      margin: 0 0 18px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .story-block.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .story-choice {
+      margin: 22px 0 0;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(26, 11, 58, .25);
+    }
+
+    .story-choice-text {
+      margin-bottom: 14px;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .story-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .story-button {
+      width: 100%;
+      padding: 15px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: bold;
+      line-height: 1.3;
+      color: var(--ink);
+      border: 2px solid rgba(26, 11, 58, .25);
+      border-radius: 18px;
+      background: linear-gradient(160deg, #fff7d6, var(--gold));
+      box-shadow: 0 0 18px rgba(255, 217, 138, .55);
+      cursor: pointer;
+      transition: transform .15s ease, opacity .5s ease, box-shadow .5s ease;
+    }
+
+    .story-button:active {
+      transform: translateY(3px);
+    }
+
+    .story-button.chosen {
+      opacity: .55;
+      box-shadow: none;
+      pointer-events: none;
+    }
+
+    .story-button.hidden {
+      display: none;
+    }
+
+    .story-divider {
+      margin: 24px 0;
+      border: 0;
+      border-top: 1px dashed rgba(26, 11, 58, .25);
+    }
+
+    .story-read-button {
+      display: inline-block;
+      margin-top: 24px;
+      padding: 15px 26px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: linear-gradient(90deg, var(--ice), var(--lilac));
+      border: 2px solid rgba(255, 245, 234, .85);
+      border-radius: 999px;
+      box-shadow: 0 0 24px rgba(143, 227, 255, .65);
+      cursor: pointer;
+    }
+
     .vinyl-stage {
       position: relative;
       width: 100%;
@@ -1146,7 +1281,7 @@
 
   <div class="ticker">
     <div class="ticker-inner">
-      сегодня на сцене ✦ ALT ✦ 10 тысяч человек ✦ звук на максимум ✦ свет на сцену ✦ сегодня на сцене ✦ ALT ✦ 10 тысяч человек ✦ звук на максимум ✦ свет на сцену ✦&nbsp;
+      сегодня на сцене ✦ один вечер ✦ один зритель ✦ звук на максимум ✦ свет на сцену ✦ сегодня на сцене ✦ один вечер ✦ один зритель ✦ звук на максимум ✦ свет на сцену ✦&nbsp;
     </div>
   </div>
 
@@ -1160,16 +1295,16 @@
       </div>
 
       <div class="live-tag">
-        live · ЮБИЛЕЙНЫЙ
+        live · только для тебя
       </div>
 
       <h1>
-        ALT&shy; LIVE&shy;<br>
-        TIMLESS&shy;
+        при&shy;тя&shy;жение
       </h1>
 
       <p class="italic">
-        мы долго мечтали об этом вечере. теперь в этот особенный день сцена наша.
+        иногда одна песня остаётся с тобой не потому, что она просто понравилась,
+        а потому, что с ней связаны моменты, которые невозможно повторить.
       </p>
 
       <button class="next-button" id="btnPhotos">
@@ -1178,8 +1313,8 @@
     </section>
 
     <section id="photos" class="section hidden">
-      <span class="track-tag">01 / кадры</span><br>
-      <h2>СМОТРИ ЧТО НАШЛА</h2>
+      <span class="track-tag">трек 01 / кадры</span><br>
+      <h2>смотри, что у меня есть</h2>
 
       <div class="stage-card">
         <div class="photos">
@@ -1209,37 +1344,37 @@
     </section>
 
     <section id="cards" class="section hidden">
-      <span class="track-tag">02 / за кулисами</span><br>
-      <h2>воспоминания</h2>
+      <span class="track-tag">трек 02 / за кулисами</span><br>
+      <h2>маленькие подсказки</h2>
 
       <div class="cards">
         <div class="card" onclick="flipCard(this)">
           <div class="card-inner">
             <div class="card-front">
-              VIP
+              пропуск 01
               <small>backstage</small>
             </div>
-            <div class="card-back">а помнишь наш первый трек?</div>
+            <div class="card-back">сначала песня не зацепила. потом всё изменилось.</div>
           </div>
         </div>
 
         <div class="card" onclick="flipCard(this)">
           <div class="card-inner">
             <div class="card-front">
-              VIP
+              пропуск 02
               <small>backstage</small>
             </div>
-            <div class="card-back">а то, как мы вместе плакали на концертах?</div>
+            <div class="card-back">на концерте эта песня стала чем-то личным.</div>
           </div>
         </div>
 
         <div class="card" onclick="flipCard(this)">
           <div class="card-inner">
             <div class="card-front">
-              VIP
+              пропуск 03
               <small>backstage</small>
             </div>
-            <div class="card-back">и то, как бесконечно долго могли болтать обо всём на свете?</div>
+            <div class="card-back">иногда стоит просто довериться моменту.</div>
           </div>
         </div>
       </div>
@@ -1250,8 +1385,8 @@
     </section>
 
     <section id="radio" class="section hidden">
-      <span class="track-tag">03 / звук</span><br>
-      <h2>настроишь dj стойку?</h2>
+      <span class="track-tag">трек 03 / эфир</span><br>
+      <h2>настрой частоту</h2>
 
       <div class="radio-body">
         <div class="radio-screen">
@@ -1294,11 +1429,11 @@
     </section>
 
     <section id="game" class="section hidden">
-      <span class="track-tag">04 / строки</span><br>
-      <h2>вспомним текста любимых песен?</h2>
+      <span class="track-tag">трек 04 / припев</span><br>
+      <h2>собери строки</h2>
 
       <p>
-        ты знаешь, что делать.
+        нажми на начало фразы, затем на её продолжение.
       </p>
 
       <div class="game-counter" id="gameCounter">
@@ -1308,66 +1443,449 @@
       <div class="game-board">
         <div class="game-column">
           <button class="game-button left" data-pair="1" onclick="chooseLeft(this)">
-            МОЙ СМЫСЛ ЖИЗНИ
+            [СТРОКА 1 — НАЧАЛО]
           </button>
 
           <button class="game-button left" data-pair="2" onclick="chooseLeft(this)">
-            ДЕРЖИ МЕНЯ ПОДАЛЬШЕ ОТ СВОЕЙ РУКИ
+            [СТРОКА 2 — НАЧАЛО]
           </button>
 
           <button class="game-button left" data-pair="3" onclick="chooseLeft(this)">
-            ЕСЛИ ЭТО НЕ ЛЮБОВЬ
+            [СТРОКА 3 — НАЧАЛО]
           </button>
 
           <button class="game-button left" data-pair="4" onclick="chooseLeft(this)">
-            МЫ С ТОБОЮ ПО ФАНОНУ
+            [СТРОКА 4 — НАЧАЛО]
           </button>
 
           <button class="game-button left" data-pair="5" onclick="chooseLeft(this)">
-            СДЕЛАЙ МУЗЫКУ ГРОМЧЕ, НАБИРАЙ МЕНЯ
+            [СТРОКА 5 — НАЧАЛО]
           </button>
 
           <button class="game-button left" data-pair="6" onclick="chooseLeft(this)">
-            МЫ БУДЕМ ТАНЦЕВАТЬ ДАЖЕ ПОД ДОЖДЕМ
+            [СТРОКА 6 — НАЧАЛО]
           </button>
         </div>
 
         <div class="game-column">
           <button class="game-button right" data-pair="4" onclick="chooseRight(this)">
-            ЖАЛКО, ЧТО МЫ НЕ КАНОН
+            [СТРОКА 4 — ПРОДОЛЖЕНИЕ]
           </button>
 
           <button class="game-button right" data-pair="6" onclick="chooseRight(this)">
-            И НАМ НИКТО НЕ НУЖЕН ТОЛЬКО МЫ ВДВОЕМ
+            [СТРОКА 6 — ПРОДОЛЖЕНИЕ]
           </button>
 
           <button class="game-button right" data-pair="1" onclick="chooseRight(this)">
-            МЕМЫ, МЕМЫ
+            [СТРОКА 1 — ПРОДОЛЖЕНИЕ]
           </button>
 
           <button class="game-button right" data-pair="3" onclick="chooseRight(this)">
-            ЗНАЧИТ БОГА БОЛЬШЕ НЕТ
+            [СТРОКА 3 — ПРОДОЛЖЕНИЕ]
           </button>
 
           <button class="game-button right" data-pair="5" onclick="chooseRight(this)">
-            ПОМНИШЬ, МЫ ЦЕЛОВАЛИСЬ С НОЧИ ДО УТРА
+            [СТРОКА 5 — ПРОДОЛЖЕНИЕ]
           </button>
 
           <button class="game-button right" data-pair="2" onclick="chooseRight(this)">
-            И СИЛА ПРИТЯЖЕНИЯ НЕВИДИМА<br>
-            <3
+            [СТРОКА 2 — ПРОДОЛЖЕНИЕ]
           </button>
         </div>
       </div>
 
-      <button class="next-button hidden" id="btnVinyl">
+      <button class="next-button hidden" id="btnStory">
         дальше
       </button>
     </section>
 
+    <section id="story" class="section hidden story-section">
+      <span class="track-tag">трек 05 / за кулисами</span><br>
+      <h2>новелла</h2>
+
+      <div class="story-page" id="storyPage">
+        <div class="story-title">за кулисами</div>
+
+        <div id="storyContent">
+          <p class="story-block" id="storyStart1">
+            всё готово.
+          </p>
+
+          <p class="story-block hidden" id="storyStart2">
+            звук настроен.<br>
+            свет включён.<br>
+            песни уже вспомнились —<br>
+            одна за другой, будто они никогда не исчезали.
+          </p>
+
+          <p class="story-block hidden" id="storyStart3">
+            ты заходишь в гримёрку.<br>
+            внутри никого нет.
+          </p>
+
+          <p class="story-block hidden" id="storyStart4">
+            сердце колотится.<br>
+            руки дрожат.<br>
+            в ушах — лёгкий звон.
+          </p>
+
+          <p class="story-block hidden" id="storyStart5">
+            приятное ожидание<br>
+            медленно сменяется страхом.
+          </p>
+
+          <p class="story-block hidden" id="storyStart6">
+            ты подходишь к зеркалу<br>
+            и снова поправляешь волосы.
+          </p>
+
+          <p class="story-block hidden" id="storyStart7">
+            смотришь на время.<br><br>
+            до выхода — пять минут.<br><br>
+            может, не стоит?
+          </p>
+
+          <div class="story-choice hidden" id="storyFirstChoice">
+            <div class="story-choice-text">
+              тревожность усиливается.<br>
+              что делать?
+            </div>
+
+            <div class="story-buttons">
+              <button class="story-button" id="btnDarkChoice" onclick="chooseDark()">
+                сесть в тёмный угол,<br>
+                поджав колени
+              </button>
+
+              <button class="story-button" id="btnLightChoice" onclick="chooseLight()">
+                посмотреть на фотографии<br>
+                на гримёрном зеркале
+              </button>
+            </div>
+          </div>
+
+          <div id="darkBranch" class="hidden">
+            <hr class="story-divider">
+
+            <p class="story-block hidden" id="dark1">
+              ты садишься в тёмный угол<br>
+              и поджимаешь колени.
+            </p>
+
+            <p class="story-block hidden" id="dark2">
+              мир на секунду становится меньше:<br>
+              только дыхание,<br>
+              тихий гул за стеной<br>
+              и свет, который просачивается из коридора.
+            </p>
+
+            <p class="story-block hidden" id="dark3">
+              тревожность не исчезает.<br>
+              но теперь ты хотя бы не одна с ней.
+            </p>
+
+            <div class="story-choice hidden" id="darkChoice">
+              <div class="story-choice-text">
+                что делать?
+              </div>
+
+              <div class="story-buttons">
+                <button class="story-button" id="btnStayDark" onclick="stayDark()">
+                  остаться здесь ещё немного
+                </button>
+
+                <button class="story-button" id="btnRiseDark" onclick="riseDark()">
+                  подняться и выйти
+                </button>
+              </div>
+            </div>
+
+            <div id="darkStay" class="hidden">
+              <p class="story-block hidden" id="darkStay1">
+                ты остаёшься.
+              </p>
+
+              <p class="story-block hidden" id="darkStay2">
+                за гримёркой послышались шаги.<br>
+                ты сразу поняла, кто это.
+              </p>
+
+              <p class="story-block hidden" id="darkStay3">
+                дверь открывается.<br>
+                соня заходит внутрь,<br>
+                что-то крутя в руках.
+              </p>
+
+              <p class="story-block hidden" id="darkStay4">
+                не отрываясь от этого,<br>
+                она произносит:
+              </p>
+
+              <p class="story-block hidden" id="darkStay5">
+                «дианка, ща выходим.<br>
+                ты готова?»
+              </p>
+
+              <p class="story-block hidden" id="darkStay6">
+                и наконец поднимает голову.<br><br>
+                её улыбка становится тише.
+              </p>
+
+              <p class="story-block hidden" id="darkStay7">
+                «дианка, ты чего?»
+              </p>
+
+              <p class="story-block hidden" id="darkStay8">
+                она медленно подходит к тебе<br>
+                и протягивает руку.
+              </p>
+
+              <p class="story-block hidden" id="darkStay9">
+                не торопит.<br>
+                не задаёт лишних вопросов.<br><br>
+                просто помогает подняться.
+              </p>
+
+              <div class="story-choice hidden" id="darkHelpChoice">
+                <div class="story-choice-text">
+                  взять её руку?
+                </div>
+
+                <div class="story-buttons">
+                  <button class="story-button" id="btnTakeHand" onclick="takeHand()">
+                    взять её руку
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div id="darkRise" class="hidden">
+              <p class="story-block hidden" id="darkRise1">
+                ты медленно поднимаешься.<br>
+                колени всё ещё дрожат,<br>
+                но ты делаешь шаг к двери.
+              </p>
+
+              <p class="story-block hidden" id="darkRise2">
+                иногда смелость —<br>
+                не отсутствие страха,<br>
+                а решение идти дальше вместе с ним.
+              </p>
+
+              <div class="story-choice hidden" id="darkRiseChoice">
+                <div class="story-choice-text">
+                  открыть дверь?
+                </div>
+
+                <div class="story-buttons">
+                  <button class="story-button" id="btnOpenDoorDark" onclick="openDoorDark()">
+                    открыть дверь
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="lightBranch" class="hidden">
+            <hr class="story-divider">
+
+            <p class="story-block hidden" id="light1">
+              ты смотришь на фотографии,<br>
+              прикреплённые к зеркалу.
+            </p>
+
+            <p class="story-block hidden" id="light2">
+              и вдруг нахлынуло тепло.
+            </p>
+
+            <p class="story-block hidden" id="light3">
+              не как воспоминание из прошлого —<br>
+              а как напоминание:<br>
+              ты уже прошла через столько,<br>
+              чтобы оказаться здесь.
+            </p>
+
+            <p class="story-block hidden" id="light4">
+              перед глазами — путь,<br>
+              который вы прошли вместе.
+            </p>
+
+            <p class="story-block hidden" id="light5">
+              и страх становится тише.
+            </p>
+
+            <div class="story-choice hidden" id="lightChoice">
+              <div class="story-choice-text">
+                что делать?
+              </div>
+
+              <div class="story-buttons">
+                <button class="story-button" id="btnTakePhoto" onclick="takePhoto()">
+                  взять одну фотографию с собой
+                </button>
+
+                <button class="story-button" id="btnLookPhoto" onclick="lookPhoto()">
+                  просто посмотреть ещё раз
+                </button>
+              </div>
+            </div>
+
+            <div id="lightTake" class="hidden">
+              <p class="story-block hidden" id="lightTake1">
+                ты аккуратно снимаешь одну фотографию<br>
+                и кладёшь её в карман.
+              </p>
+
+              <p class="story-block hidden" id="lightTake2">
+                вдох.<br>
+                выдох.<br>
+                и ещё раз.
+              </p>
+
+              <p class="story-block hidden" id="lightTake3">
+                несколько робких шагов —<br>
+                к выходу из гримёрки.
+              </p>
+
+              <p class="story-block hidden" id="lightTake4">
+                ты не успеваешь потянуть дверь,<br>
+                как она распахивается.
+              </p>
+
+              <p class="story-block hidden" id="lightTake5">
+                в гримёрку влетает соня —<br>
+                взволнованная, с смесью счастья,<br>
+                предвкушения и адреналина на лице.
+              </p>
+
+              <p class="story-block hidden" id="lightTake6">
+                «дианкааа!<br>
+                всё уже ждут нас,<br>
+                сейчас выходим!»
+              </p>
+
+              <p class="story-block hidden" id="lightTake7">
+                и она налетает на тебя<br>
+                с объятиями.
+              </p>
+
+              <div class="story-choice hidden" id="lightHugChoice">
+                <div class="story-choice-text">
+                  обнять её в ответ?
+                </div>
+
+                <div class="story-buttons">
+                  <button class="story-button" id="btnHugBack" onclick="hugBack()">
+                    обнять её в ответ
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div id="lightLook" class="hidden">
+              <p class="story-block hidden" id="lightLook1">
+                ты ещё раз смотришь на фотографии.
+              </p>
+
+              <p class="story-block hidden" id="lightLook2">
+                и понимаешь:<br>
+                не нужно уносить всё с собой.
+              </p>
+
+              <p class="story-block hidden" id="lightLook3">
+                иногда достаточно помнить,<br>
+                что это было.
+              </p>
+
+              <div class="story-choice hidden" id="lightLookChoice">
+                <div class="story-choice-text">
+                  выйти из гримёрки?
+                </div>
+
+                <div class="story-buttons">
+                  <button class="story-button" id="btnLeaveLight" onclick="leaveLight()">
+                    выйти из гримёрки
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="storyFinal" class="hidden">
+            <hr class="story-divider">
+
+            <p class="story-block hidden" id="final1">
+              на несколько секунд<br>
+              всё становится тише.
+            </p>
+
+            <p class="story-block hidden" id="final2">
+              не потому, что страх исчез.<br>
+              а потому, что рядом появился человек,<br>
+              с которым не нужно быть сильной.
+            </p>
+
+            <p class="story-block hidden" id="final3">
+              вы улыбаетесь друг другу.
+            </p>
+
+            <p class="story-block hidden" id="final4">
+              и обе чувствуете,<br>
+              как волнение и страх<br>
+              медленно отходят на задний план.
+            </p>
+
+            <p class="story-block hidden" id="final5">
+              пора.
+            </p>
+
+            <p class="story-block hidden" id="final6">
+              с каждым шагом<br>
+              бас со сцены становится громче.
+            </p>
+
+            <p class="story-block hidden" id="final7">
+              и вместе<br>
+              вы делаете шаг в свет.
+            </p>
+
+            <div class="story-choice hidden" id="finalChoice">
+              <div class="story-choice-text">
+                выйти на сцену?
+              </div>
+
+              <div class="story-buttons">
+                <button class="story-button" id="btnGoStage" onclick="goStage()">
+                  выйти на сцену
+                </button>
+              </div>
+            </div>
+
+            <div id="storyEnd" class="hidden">
+              <p class="story-block hidden" id="end1">
+                сцена открыта.
+              </p>
+
+              <p class="story-block hidden" id="end2">
+                теперь можно включить пластинку.
+              </p>
+
+              <button class="story-read-button" id="btnReadStory" onclick="readStory()">
+                прочитать историю
+              </button>
+
+              <button class="next-button cool hidden" id="btnVinyl">
+                к пластинке
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="vinyl" class="section hidden">
-      <span class="track-tag">05 / саундчек</span><br>
-      <h2>пора на сцену</h2>
+      <span class="track-tag">трек 06 / саундчек</span><br>
+      <h2>поставь иглу</h2>
 
       <div class="vinyl-stage" id="vinylStage">
         <div class="vinyl-record" id="vinylRecord">
@@ -1392,7 +1910,7 @@
       </div>
 
       <button class="next-button cool hidden" id="btnFinal">
-        получить подарок
+        открыть подарок
       </button>
     </section>
 
@@ -1402,21 +1920,390 @@
 
       <div class="stage-card">
         <p class="italic">
-          кое-что уже ждёт тебя в тг :)
+          кое-что уже ждёт тебя в telegram.
         </p>
 
         <a class="telegram" href="https://t.me/ТВОЙ_ТЕЛЕГРАМ">
-          открыть
+          открыть telegram
         </a>
 
         <p class="note">
-          для любимой дианочки <3
+          сайт сделан специально для тебя
         </p>
       </div>
     </section>
   </div>
 
   <script>
+    let selectedLeft = null;
+    let matchedPairs = 0;
+    let vinylStarted = false;
+
+    function flipCard(card) {
+      card.classList.toggle("flipped");
+    }
+
+    function chooseLeft(button) {
+      if (button.classList.contains("matched")) {
+        return;
+      }
+
+      document.querySelectorAll(".game-button.left").forEach(function (item) {
+        item.classList.remove("selected");
+      });
+
+      button.classList.add("selected");
+      selectedLeft = button;
+    }
+
+    function chooseRight(button) {
+      if (button.classList.contains("matched") || !selectedLeft) {
+        return;
+      }
+
+      const leftPair = selectedLeft.dataset.pair;
+      const rightPair = button.dataset.pair;
+
+      if (leftPair === rightPair) {
+        selectedLeft.classList.remove("selected");
+        selectedLeft.classList.add("matched");
+        button.classList.add("matched");
+
+        matchedPairs++;
+        document.getElementById("gameCounter").textContent =
+          "собрано " + matchedPairs + " из 6";
+
+        selectedLeft = null;
+
+        if (matchedPairs === 6) {
+          const storyButton = document.getElementById("btnStory");
+          storyButton.classList.remove("hidden");
+
+          setTimeout(function () {
+            storyButton.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 300);
+        }
+      } else {
+        selectedLeft.classList.remove("selected");
+        selectedLeft = null;
+      }
+    }
+
+    function playVinyl() {
+      if (vinylStarted) return;
+
+      vinylStarted = true;
+
+      const record = document.getElementById("vinylRecord");
+      const needle = document.getElementById("vinylNeedle");
+      const stage = document.getElementById("vinylStage");
+      const text = document.getElementById("vinylText");
+
+      record.classList.add("playing");
+      needle.classList.add("playing");
+      stage.classList.add("playing");
+
+      const vinylPhrases = [
+        "сначала песня не зацепила.",
+        "потом она втянулась.",
+        "на концерте вы плакали вместе.",
+        "этот момент останется с тобой."
+      ];
+
+      vinylPhrases.forEach(function (phrase, index) {
+        setTimeout(function () {
+          const line = document.createElement("div");
+          line.className = "vinyl-line";
+          line.textContent = phrase;
+
+          text.appendChild(line);
+
+          setTimeout(function () {
+            line.classList.add("visible");
+          }, 50);
+        }, index * 3200);
+      });
+
+      const finishTime = vinylPhrases.length * 3200 + 1200;
+
+      setTimeout(function () {
+        stage.classList.remove("playing");
+        document.getElementById("btnFinal").classList.remove("hidden");
+      }, finishTime);
+    }
+
+    function showStoryBlock(id, delay) {
+      setTimeout(function () {
+        const block = document.getElementById(id);
+        block.classList.remove("hidden");
+        block.classList.add("visible");
+        block.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, delay);
+    }
+
+    function startStory() {
+      showStoryBlock("storyStart1", 100);
+      showStoryBlock("storyStart2", 900);
+      showStoryBlock("storyStart3", 1800);
+      showStoryBlock("storyStart4", 2700);
+      showStoryBlock("storyStart5", 3600);
+      showStoryBlock("storyStart6", 4500);
+      showStoryBlock("storyStart7", 5400);
+
+      setTimeout(function () {
+        document.getElementById("storyFirstChoice").classList.remove("hidden");
+        document.getElementById("storyFirstChoice").scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+      }, 6300);
+    }
+
+    function chooseDark() {
+      document.getElementById("btnDarkChoice").classList.add("chosen");
+      document.getElementById("btnLightChoice").classList.add("hidden");
+
+      const page = document.getElementById("storyPage");
+      page.classList.add("dark-1");
+
+      document.getElementById("darkBranch").classList.remove("hidden");
+
+      showStoryBlock("dark1", 400);
+      showStoryBlock("dark2", 1200);
+      showStoryBlock("dark3", 2000);
+
+      setTimeout(function () {
+        document.getElementById("darkChoice").classList.remove("hidden");
+        document.getElementById("darkChoice").scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+      }, 2800);
+    }
+
+    function stayDark() {
+      document.getElementById("btnStayDark").classList.add("chosen");
+      document.getElementById("btnRiseDark").classList.add("hidden");
+
+      const page = document.getElementById("storyPage");
+      page.classList.remove("dark-1");
+      page.classList.add("dark-2");
+
+      document.getElementById("darkStay").classList.remove("hidden");
+
+      showStoryBlock("darkStay1", 300);
+      showStoryBlock("darkStay2", 1100);
+      showStoryBlock("darkStay3", 1900);
+      showStoryBlock("darkStay4", 2700);
+      showStoryBlock("darkStay5", 3500);
+      showStoryBlock("darkStay6", 4300);
+      showStoryBlock("darkStay7", 5100);
+      showStoryBlock("darkStay8", 5900);
+      showStoryBlock("darkStay9", 6700);
+
+      setTimeout(function () {
+        const page = document.getElementById("storyPage");
+        page.classList.remove("dark-2");
+        page.classList.add("return-light");
+
+        document.getElementById("darkHelpChoice").classList.remove("hidden");
+        document.getElementById("darkHelpChoice").scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+      }, 7500);
+    }
+
+    function riseDark() {
+      document.getElementById("btnStayDark").classList.add("chosen");
+      document.getElementById("btnRiseDark").classList.add("hidden");
+
+      const page = document.getElementById("storyPage");
+      page.classList.remove("dark-1");
+      page.classList.add("dark-2");
+
+      document.getElementById("darkRise").classList.remove("hidden");
+
+      showStoryBlock("darkRise1", 300);
+      showStoryBlock("darkRise2", 1200);
+
+      setTimeout(function () {
+        document.getElementById("darkRiseChoice").classList.remove("hidden");
+        document.getElementById("darkRiseChoice").scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+      }, 2000);
+    }
+
+    function openDoorDark() {
+      document.getElementById("btnOpenDoorDark").classList.add("chosen");
+
+      const page = document.getElementById("storyPage");
+      page.classList.remove("dark-2");
+      page.classList.add("return-light");
+
+      showFinal();
+    }
+
+    function takeHand() {
+      document.getElementById("btnTakeHand").classList.add("chosen");
+
+      const page = document.getElementById("storyPage");
+      page.classList.remove("dark-2");
+      page.classList.add("return-light");
+
+      showFinal();
+    }
+
+    function chooseLight() {
+      document.getElementById("btnLightChoice").classList.add("chosen");
+      document.getElementById("btnDarkChoice").classList.add("hidden");
+
+      document.getElementById("lightBranch").classList.remove("hidden");
+
+      showStoryBlock("light1", 400);
+      showStoryBlock("light2", 1200);
+      showStoryBlock("light3", 2000);
+      showStoryBlock("light4", 2800);
+      showStoryBlock("light5", 3600);
+
+      setTimeout(function () {
+        document.getElementById("lightChoice").classList.remove("hidden");
+        document.getElementById("lightChoice").scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+      }, 4400);
+    }
+
+    function takePhoto() {
+      document.getElementById("btnTakePhoto").classList.add("chosen");
+      document.getElementById("btnLookPhoto").classList.add("hidden");
+
+      document.getElementById("lightTake").classList.remove("hidden");
+
+      showStoryBlock("lightTake1", 300);
+      showStoryBlock("lightTake2", 1100);
+      showStoryBlock("lightTake3", 1900);
+      showStoryBlock("lightTake4", 2700);
+      showStoryBlock("lightTake5", 3500);
+      showStoryBlock("lightTake6", 4300);
+      showStoryBlock("lightTake7", 5100);
+
+      setTimeout(function () {
+        document.getElementById("lightHugChoice").classList.remove("hidden");
+        document.getElementById("lightHugChoice").scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+      }, 5900);
+    }
+
+    function lookPhoto() {
+      document.getElementById("btnTakePhoto").classList.add("chosen");
+      document.getElementById("btnLookPhoto").classList.add("hidden");
+
+      document.getElementById("lightLook").classList.remove("hidden");
+
+      showStoryBlock("lightLook1", 300);
+      showStoryBlock("lightLook2", 1100);
+      showStoryBlock("lightLook3", 1900);
+
+      setTimeout(function () {
+        document.getElementById("lightLookChoice").classList.remove("hidden");
+        document.getElementById("lightLookChoice").scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+      }, 2700);
+    }
+
+    function hugBack() {
+      document.getElementById("btnHugBack").classList.add("chosen");
+      showFinal();
+    }
+
+    function leaveLight() {
+      document.getElementById("btnLeaveLight").classList.add("chosen");
+      showFinal();
+    }
+
+    function showFinal() {
+      document.getElementById("storyFinal").classList.remove("hidden");
+
+      showStoryBlock("final1", 300);
+      showStoryBlock("final2", 1100);
+      showStoryBlock("final3", 1900);
+      showStoryBlock("final4", 2700);
+      showStoryBlock("final5", 3500);
+      showStoryBlock("final6", 4300);
+      showStoryBlock("final7", 5100);
+
+      setTimeout(function () {
+        const page = document.getElementById("storyPage");
+        page.classList.add("final-light");
+
+        document.getElementById("finalChoice").classList.remove("hidden");
+        document.getElementById("finalChoice").scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+      }, 5900);
+    }
+
+    function goStage() {
+      document.getElementById("btnGoStage").classList.add("chosen");
+
+      document.getElementById("storyEnd").classList.remove("hidden");
+
+      showStoryBlock("end1", 300);
+      showStoryBlock("end2", 1100);
+
+      setTimeout(function () {
+        document.getElementById("btnReadStory").classList.remove("hidden");
+        document.getElementById("btnVinyl").classList.remove("hidden");
+
+        document.getElementById("btnVinyl").scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+      }, 1900);
+    }
+
+    function readStory() {
+      document.querySelectorAll(".story-block").forEach(function (block) {
+        block.classList.remove("hidden");
+        block.classList.add("visible");
+      });
+
+      document.querySelectorAll(".story-choice").forEach(function (choice) {
+        choice.classList.remove("hidden");
+      });
+
+      document.querySelectorAll(".story-button").forEach(function (button) {
+        button.classList.remove("hidden");
+      });
+
+      document.getElementById("darkBranch").classList.remove("hidden");
+      document.getElementById("lightBranch").classList.remove("hidden");
+      document.getElementById("darkStay").classList.remove("hidden");
+      document.getElementById("darkRise").classList.remove("hidden");
+      document.getElementById("lightTake").classList.remove("hidden");
+      document.getElementById("lightLook").classList.remove("hidden");
+      document.getElementById("storyFinal").classList.remove("hidden");
+      document.getElementById("storyEnd").classList.remove("hidden");
+
+      const page = document.getElementById("storyPage");
+      page.classList.remove("dark-1", "dark-2", "dark-3");
+      page.classList.add("return-light");
+
+      document.getElementById("btnReadStory").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    }
+
     document.addEventListener("DOMContentLoaded", function () {
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -1474,6 +2361,10 @@
 
       function openGame() {
         showSection("game");
+      }
+
+      function openStory() {
+        showSection("story", startStory);
       }
 
       function openVinyl() {
@@ -1579,51 +2470,6 @@
 
         knob.addEventListener("pointerup", stop);
         knob.addEventListener("pointercancel", stop);
-      }
-
-      const vinylPhrases = [
-        "может я не так часто говорю это,",
-        "но я очень рада что ты у меня есть.",
-        "спасибо за то, что ты всегда рядом.",
-        "с днём рождения!"
-      ];
-
-      let vinylStarted = false;
-
-      function playVinyl() {
-        if (vinylStarted) return;
-
-        vinylStarted = true;
-
-        const record = document.getElementById("vinylRecord");
-        const needle = document.getElementById("vinylNeedle");
-        const stage = document.getElementById("vinylStage");
-        const text = document.getElementById("vinylText");
-
-        record.classList.add("playing");
-        needle.classList.add("playing");
-        stage.classList.add("playing");
-
-        vinylPhrases.forEach(function (phrase, index) {
-          setTimeout(function () {
-            const line = document.createElement("div");
-            line.className = "vinyl-line";
-            line.textContent = phrase;
-
-            text.appendChild(line);
-
-            setTimeout(function () {
-              line.classList.add("visible");
-            }, 50);
-          }, index * 3200);
-        });
-
-        const finishTime = vinylPhrases.length * 3200 + 1200;
-
-        setTimeout(function () {
-          stage.classList.remove("playing");
-          document.getElementById("btnFinal").classList.remove("hidden");
-        }, finishTime);
       }
 
       function drawNoise(canvas) {
@@ -1742,63 +2588,11 @@
         document.querySelectorAll(".scratch").forEach(initScratch);
       }
 
-      let selectedLeft = null;
-      let matchedPairs = 0;
-
-      function flipCard(card) {
-        card.classList.toggle("flipped");
-      }
-
-      function chooseLeft(button) {
-        if (button.classList.contains("matched")) {
-          return;
-        }
-
-        document.querySelectorAll(".game-button.left").forEach(function (item) {
-          item.classList.remove("selected");
-        });
-
-        button.classList.add("selected");
-        selectedLeft = button;
-      }
-
-      function chooseRight(button) {
-        if (button.classList.contains("matched") || !selectedLeft) {
-          return;
-        }
-
-        const leftPair = selectedLeft.dataset.pair;
-        const rightPair = button.dataset.pair;
-
-        if (leftPair === rightPair) {
-          selectedLeft.classList.remove("selected");
-          selectedLeft.classList.add("matched");
-          button.classList.add("matched");
-
-          matchedPairs++;
-          document.getElementById("gameCounter").textContent =
-            "собрано " + matchedPairs + " из 6";
-
-          selectedLeft = null;
-
-          if (matchedPairs === 6) {
-            const vinylButton = document.getElementById("btnVinyl");
-            vinylButton.classList.remove("hidden");
-
-            setTimeout(function () {
-              vinylButton.scrollIntoView({ behavior: "smooth", block: "center" });
-            }, 300);
-          }
-        } else {
-          selectedLeft.classList.remove("selected");
-          selectedLeft = null;
-        }
-      }
-
       document.getElementById("btnPhotos").addEventListener("click", openPhotos);
       document.getElementById("btnCards").addEventListener("click", openCards);
       document.getElementById("btnRadio").addEventListener("click", openRadio);
       document.getElementById("btnGame").addEventListener("click", openGame);
+      document.getElementById("btnStory").addEventListener("click", openStory);
       document.getElementById("btnVinyl").addEventListener("click", openVinyl);
       document.getElementById("btnFinal").addEventListener("click", openFinal);
       document.getElementById("vinylNeedle").addEventListener("click", playVinyl);
