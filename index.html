@@ -1263,6 +1263,169 @@
         display: none;
       }
     }
+    /* ===== новелла: новое оформление ===== */
+.hidden {
+  display: none !important;
+}
+
+.story-page {
+  position: relative;
+  max-width: 390px;
+  margin: 28px auto 0;
+  padding: 46px 26px 50px;
+  text-align: center;
+  color: #1a0b3a;
+  background: linear-gradient(180deg, rgba(255, 245, 234, .9), rgba(255, 234, 246, .84));
+  border: 1px solid rgba(255, 255, 255, .85);
+  border-radius: 34px;
+  box-shadow:
+    0 0 0 8px rgba(255, 245, 234, .12),
+    0 0 50px rgba(255, 111, 174, .4),
+    0 24px 60px rgba(0, 0, 0, .5);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transition: filter 3s ease;
+}
+
+.story-title {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 7px;
+  text-transform: uppercase;
+  text-align: center;
+  color: rgba(26, 11, 58, .7);
+}
+
+.story-title::after {
+  content: "✦";
+  display: block;
+  margin: 14px 0 34px;
+  font-size: 12px;
+  letter-spacing: 0;
+  color: rgba(26, 11, 58, .4);
+}
+
+.story-block {
+  margin: 0 0 32px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 18px;
+  line-height: 1.9;
+  text-align: center;
+  color: #1a0b3a;
+}
+
+.story-line {
+  display: block;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(8px);
+  transition: opacity 2.2s ease, filter 2.2s ease, transform 2.2s ease;
+}
+
+.story-line.visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0);
+}
+
+.story-gap {
+  display: block;
+  height: 16px;
+}
+
+.story-divider {
+  height: auto;
+  margin: 38px 0;
+  border: 0;
+  text-align: center;
+}
+
+.story-divider::before {
+  content: "✦  ✦  ✦";
+  display: block;
+  font-size: 11px;
+  letter-spacing: 6px;
+  color: rgba(26, 11, 58, .4);
+}
+
+.story-choice {
+  margin: 12px 0 0;
+  padding-top: 0;
+  border-top: 0;
+  animation: storyFade 2s ease both;
+}
+
+.story-choice-text {
+  margin-bottom: 18px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: normal;
+  font-size: 17px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.story-button {
+  padding: 15px 16px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 16px;
+  font-weight: normal;
+  line-height: 1.4;
+  color: #1a0b3a;
+  background: rgba(255, 255, 255, .35);
+  border: 1px solid rgba(26, 11, 58, .45);
+  border-radius: 999px;
+  box-shadow: none;
+  transition: background .4s ease, color .4s ease, transform .15s ease;
+}
+
+.story-button:active {
+  background: rgba(26, 11, 58, .9);
+  color: #fff5ea;
+}
+
+.story-button.chosen {
+  background: rgba(26, 11, 58, .88);
+  color: #fff5ea;
+  border-color: rgba(26, 11, 58, .88);
+  opacity: .9;
+  pointer-events: none;
+}
+
+.story-read-button {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 15px;
+  font-weight: normal;
+  letter-spacing: 2px;
+  text-transform: none;
+}
+
+@keyframes storyFade {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-line,
+  .story-choice {
+    transition: none;
+    animation: none;
+    filter: none;
+  }
+}
   </style>
 </head>
 <body>
@@ -2617,6 +2780,285 @@
 
       initRadioKnob();
     });
+    /* ===== новелла: медленное построчное появление ===== */
+const LINE_BASE = 900;
+const LINE_PER_CHAR = 45;
+const BLOCK_PAUSE = 1300;
+
+const storyQueue = [];
+let storyBusy = false;
+let storyStarted = false;
+
+function storyEnqueue(task) {
+  storyQueue.push(task);
+  if (!storyBusy) storyNext();
+}
+
+function storyNext() {
+  if (!storyQueue.length) {
+    storyBusy = false;
+    return;
+  }
+  storyBusy = true;
+  const task = storyQueue.shift();
+  task(storyNext);
+}
+
+function storyDo(fn) {
+  storyEnqueue(function (done) {
+    fn();
+    done();
+  });
+}
+
+function storyWait(ms) {
+  storyEnqueue(function (done) {
+    setTimeout(done, ms);
+  });
+}
+
+function prepareStoryBlock(block) {
+  if (block.dataset.split === "1") return;
+  block.dataset.split = "1";
+
+  const parts = block.innerHTML.split(/<br\s*\/?>/i);
+  block.innerHTML = "";
+
+  parts.forEach(function (part) {
+    const text = part.replace(/\s+/g, " ").trim();
+    const el = document.createElement("span");
+
+    if (!text) {
+      el.className = "story-gap";
+    } else {
+      el.className = "story-line";
+      el.innerHTML = text;
+    }
+
+    block.appendChild(el);
+  });
+}
+
+function showStoryBlock(id) {
+  storyEnqueue(function (done) {
+    const block = document.getElementById(id);
+    prepareStoryBlock(block);
+    block.classList.remove("hidden");
+    block.classList.add("visible");
+
+    const lines = block.querySelectorAll(".story-line");
+    let i = 0;
+
+    function nextLine() {
+      if (i >= lines.length) {
+        setTimeout(done, BLOCK_PAUSE);
+        return;
+      }
+
+      const line = lines[i];
+      i++;
+
+      line.classList.add("visible");
+      line.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      setTimeout(nextLine, LINE_BASE + line.textContent.length * LINE_PER_CHAR);
+    }
+
+    nextLine();
+  });
+}
+
+function showStoryChoice(id) {
+  storyEnqueue(function (done) {
+    const el = document.getElementById(id);
+    el.classList.remove("hidden");
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    done();
+  });
+}
+
+function startStory() {
+  if (storyStarted) return;
+  storyStarted = true;
+
+  document.getElementById("btnStory").classList.add("hidden");
+
+  storyWait(900);
+  ["storyStart1", "storyStart2", "storyStart3", "storyStart4",
+   "storyStart5", "storyStart6", "storyStart7"].forEach(function (id) {
+    showStoryBlock(id);
+  });
+  showStoryChoice("storyFirstChoice");
+}
+
+function chooseDark() {
+  document.getElementById("btnDarkChoice").classList.add("chosen");
+  document.getElementById("btnLightChoice").classList.add("hidden");
+  document.getElementById("storyPage").classList.add("dark-1");
+  document.getElementById("darkBranch").classList.remove("hidden");
+
+  ["dark1", "dark2", "dark3"].forEach(function (id) {
+    showStoryBlock(id);
+  });
+  showStoryChoice("darkChoice");
+}
+
+function stayDark() {
+  document.getElementById("btnStayDark").classList.add("chosen");
+  document.getElementById("btnRiseDark").classList.add("hidden");
+
+  const page = document.getElementById("storyPage");
+  page.classList.remove("dark-1");
+  page.classList.add("dark-2");
+
+  document.getElementById("darkStay").classList.remove("hidden");
+
+  ["darkStay1", "darkStay2", "darkStay3", "darkStay4",
+   "darkStay5", "darkStay6", "darkStay7", "darkStay8"].forEach(function (id) {
+    showStoryBlock(id);
+  });
+
+  storyDo(function () {
+    page.classList.remove("dark-2");
+    page.classList.add("return-light");
+  });
+
+  showStoryBlock("darkStay9");
+  showStoryChoice("darkHelpChoice");
+}
+
+function riseDark() {
+  document.getElementById("btnStayDark").classList.add("chosen");
+  document.getElementById("btnRiseDark").classList.add("hidden");
+
+  const page = document.getElementById("storyPage");
+  page.classList.remove("dark-1");
+  page.classList.add("dark-2");
+
+  document.getElementById("darkRise").classList.remove("hidden");
+
+  showStoryBlock("darkRise1");
+  showStoryBlock("darkRise2");
+  showStoryChoice("darkRiseChoice");
+}
+
+function openDoorDark() {
+  document.getElementById("btnOpenDoorDark").classList.add("chosen");
+
+  const page = document.getElementById("storyPage");
+  page.classList.remove("dark-2");
+  page.classList.add("return-light");
+
+  showFinal();
+}
+
+function takeHand() {
+  document.getElementById("btnTakeHand").classList.add("chosen");
+
+  const page = document.getElementById("storyPage");
+  page.classList.remove("dark-2");
+  page.classList.add("return-light");
+
+  showFinal();
+}
+
+function chooseLight() {
+  document.getElementById("btnLightChoice").classList.add("chosen");
+  document.getElementById("btnDarkChoice").classList.add("hidden");
+  document.getElementById("lightBranch").classList.remove("hidden");
+
+  ["light1", "light2", "light3", "light4", "light5"].forEach(function (id) {
+    showStoryBlock(id);
+  });
+  showStoryChoice("lightChoice");
+}
+
+function takePhoto() {
+  document.getElementById("btnTakePhoto").classList.add("chosen");
+  document.getElementById("btnLookPhoto").classList.add("hidden");
+  document.getElementById("lightTake").classList.remove("hidden");
+
+  ["lightTake1", "lightTake2", "lightTake3", "lightTake4",
+   "lightTake5", "lightTake6", "lightTake7"].forEach(function (id) {
+    showStoryBlock(id);
+  });
+  showStoryChoice("lightHugChoice");
+}
+
+function lookPhoto() {
+  document.getElementById("btnTakePhoto").classList.add("chosen");
+  document.getElementById("btnLookPhoto").classList.add("hidden");
+  document.getElementById("lightLook").classList.remove("hidden");
+
+  ["lightLook1", "lightLook2", "lightLook3"].forEach(function (id) {
+    showStoryBlock(id);
+  });
+  showStoryChoice("lightLookChoice");
+}
+
+function hugBack() {
+  document.getElementById("btnHugBack").classList.add("chosen");
+  showFinal();
+}
+
+function leaveLight() {
+  document.getElementById("btnLeaveLight").classList.add("chosen");
+  showFinal();
+}
+
+function showFinal() {
+  document.getElementById("storyFinal").classList.remove("hidden");
+
+  ["final1", "final2", "final3", "final4"].forEach(function (id) {
+    showStoryBlock(id);
+  });
+
+  storyDo(function () {
+    document.getElementById("storyPage").classList.add("final-light");
+  });
+
+  ["final5", "final6", "final7"].forEach(function (id) {
+    showStoryBlock(id);
+  });
+  showStoryChoice("finalChoice");
+}
+
+function goStage() {
+  document.getElementById("btnGoStage").classList.add("chosen");
+  document.getElementById("btnReadStory").classList.add("hidden");
+  document.getElementById("storyEnd").classList.remove("hidden");
+
+  showStoryBlock("end1");
+  showStoryBlock("end2");
+
+  storyDo(function () {
+    document.getElementById("btnReadStory").classList.remove("hidden");
+    document.getElementById("btnVinyl").classList.remove("hidden");
+    document.getElementById("btnVinyl").scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  });
+}
+
+function readStory() {
+  storyQueue.length = 0;
+
+  document.querySelectorAll(".story-block").forEach(function (block) {
+    if (block.classList.contains("hidden")) return;
+
+    prepareStoryBlock(block);
+    block.classList.add("visible");
+    block.querySelectorAll(".story-line").forEach(function (line) {
+      line.classList.add("visible");
+    });
+  });
+
+  document.getElementById("storyPage").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
   </script>
 </body>
 </html>
