@@ -2229,18 +2229,16 @@
     }
 
     function chooseDark() {
-      document.getElementById("btnDarkChoice").classList.add("chosen");
-      document.getElementById("btnLightChoice").classList.add("hidden");
+  document.getElementById("btnDarkChoice").classList.add("chosen");
+  document.getElementById("btnLightChoice").classList.add("hidden");
 
-      const page = document.getElementById("storyPage");
-      page.classList.add("dark-1");
+  const page = document.getElementById("storyPage");
+  page.classList.add("dark-1");
+  document.getElementById("darkBranch").classList.remove("hidden");
 
-      document.getElementById("darkBranch").classList.remove("hidden");
-
-      showStoryBlock("dark1", 400);
-      showStoryBlock("dark2", 1200);
-      showStoryBlock("dark3", 2000);
-
+  ["dark1", "dark2", "dark3"].forEach(showStoryBlock);
+  showStoryChoice("darkChoice");
+}
       setTimeout(function () {
         document.getElementById("darkChoice").classList.remove("hidden");
         document.getElementById("darkChoice").scrollIntoView({
@@ -2326,17 +2324,14 @@
     }
 
     function chooseLight() {
-      document.getElementById("btnLightChoice").classList.add("chosen");
-      document.getElementById("btnDarkChoice").classList.add("hidden");
+  document.getElementById("btnLightChoice").classList.add("chosen");
+  document.getElementById("btnDarkChoice").classList.add("hidden");
 
-      document.getElementById("lightBranch").classList.remove("hidden");
+  document.getElementById("lightBranch").classList.remove("hidden");
 
-      showStoryBlock("light1", 400);
-      showStoryBlock("light2", 1200);
-      showStoryBlock("light3", 2000);
-      showStoryBlock("light4", 2800);
-      showStoryBlock("light5", 3600);
-
+  ["light1", "light2", "light3", "light4", "light5"].forEach(showStoryBlock);
+  showStoryChoice("lightChoice");
+}
       setTimeout(function () {
         document.getElementById("lightChoice").classList.remove("hidden");
         document.getElementById("lightChoice").scrollIntoView({
@@ -2917,20 +2912,11 @@ function stayDark() {
   page.classList.remove("dark-1");
   page.classList.add("dark-2");
 
-  document.getElementById("darkStay").classList.remove("hidden");
+  document.getElementById("darkRise").classList.remove("hidden");
 
-  ["darkStay1", "darkStay2", "darkStay3", "darkStay4",
-   "darkStay5", "darkStay6", "darkStay7", "darkStay8"].forEach(function (id) {
-    showStoryBlock(id);
-  });
-
-  storyDo(function () {
-    page.classList.remove("dark-2");
-    page.classList.add("return-light");
-  });
-
-  showStoryBlock("darkStay9");
-  showStoryChoice("darkHelpChoice");
+  showStoryBlock("darkRise1");
+  showStoryBlock("darkRise2");
+  showStoryChoice("darkRiseChoice");
 }
 
 function riseDark() {
@@ -2982,26 +2968,25 @@ function chooseLight() {
 function takePhoto() {
   document.getElementById("btnTakePhoto").classList.add("chosen");
   document.getElementById("btnLookPhoto").classList.add("hidden");
+
   document.getElementById("lightTake").classList.remove("hidden");
 
   ["lightTake1", "lightTake2", "lightTake3", "lightTake4",
-   "lightTake5", "lightTake6", "lightTake7"].forEach(function (id) {
-    showStoryBlock(id);
-  });
+   "lightTake5", "lightTake6", "lightTake7"].forEach(showStoryBlock);
+
   showStoryChoice("lightHugChoice");
 }
 
 function lookPhoto() {
   document.getElementById("btnTakePhoto").classList.add("chosen");
   document.getElementById("btnLookPhoto").classList.add("hidden");
+
   document.getElementById("lightLook").classList.remove("hidden");
 
-  ["lightLook1", "lightLook2", "lightLook3"].forEach(function (id) {
-    showStoryBlock(id);
-  });
+  ["lightLook1", "lightLook2", "lightLook3"].forEach(showStoryBlock);
+
   showStoryChoice("lightLookChoice");
 }
-
 function hugBack() {
   document.getElementById("btnHugBack").classList.add("chosen");
   showFinal();
